@@ -1,0 +1,35 @@
+# ============================================================
+# CERN lxplus GPU Interactive Job
+# Usage: condor_submit -interactive gpu_interactive.sub
+# ============================================================
+#
+# Matches >=32GB VRAM GPU (V100/V100S/A100/H100/H200)
+#
+# Flavour options (modify +JobFlavour):
+#   espresso     = 20 minutes
+#   microcentury = 1 hour
+#   longlunch    = 2 hours
+#   workday      = 8 hours   <- default
+#   tomorrow     = 1 day
+#   testmatch    = 3 days
+#   nextweek     = 1 week
+#
+# ============================================================
+
+universe                = vanilla
+executable              = /bin/bash
+transfer_executable     = false
+
+request_GPUs            = 1
+request_CPUs            = 4
+request_memory          = 64000
+
+# Filtering condition: VRAM >= 32GB
+# E.g., if you only want H100:  requirements = (regexp("H100", GPUs_DeviceName))
+# E.g., if you only want H200:  requirements = (GPUs_GlobalMemoryMb >= 140000)
+requirements            = (GPUs_GlobalMemoryMb >= 32000)
+
+getenv                  = True
++JobFlavour             = "workday"
+
+queue

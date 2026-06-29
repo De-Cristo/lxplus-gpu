@@ -1,0 +1,27 @@
+# ============================================================
+# GPU Stress Test — HTCondor batch submit file
+# Usage: condor_submit gpu_stress_test.sub
+# ============================================================
+
+universe                = vanilla
+executable              = /bin/bash
+transfer_executable     = false
+# Run the wrapper script
+arguments               = gpu_stress_test_job.sh
+
+request_GPUs            = 1
+request_CPUs            = 2
+request_memory          = 16000
+
+# Accept any GPU with >= 32 GB VRAM (V100S/A100/H100/H200)
+requirements            = (GPUs_GlobalMemoryMb >= 32000)
+
+getenv                  = True
++JobFlavour             = "espresso"
+
+# Define where to put log files
+output                  = logs/gpu_stress_test/stdout.log
+error                   = logs/gpu_stress_test/stderr.log
+log                     = logs/gpu_stress_test/condor.log
+
+queue
